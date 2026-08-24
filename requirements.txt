@@ -1,0 +1,9 @@
+SpeechRecognition
+pyttsx3
+flask
+numpy
+ollama
+psycopg2-binary
+PyJWT
+bcrypt
+python-dotenv   
