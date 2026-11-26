@@ -79,9 +79,7 @@ export default function Navbar({ theme, onToggleTheme }) {
               aria-hidden="true"
               className="pointer-events-none absolute rounded-md bg-blue-600/10 transition-all duration-300 ease-out dark:bg-blue-500/15"
               style={{ left: pill.left, top: pill.top, width: pill.width, height: pill.height }}
-            >
-              <span className="absolute inset-x-2 bottom-1 h-0.5 rounded-full bg-linear-to-r from-blue-600 to-violet-500"></span>
-            </span>
+            />
           )}
           {navLinks.map((link) => (
             <li key={link.href} data-active={active === link.href.slice(1)}>
@@ -154,6 +152,7 @@ export default function Navbar({ theme, onToggleTheme }) {
           </a>
         </div>
       )}
+      <div className="page-scroll-progress" aria-hidden="true"></div>
     </header>
   )
 }

@@ -13,7 +13,7 @@ export default function About() {
   return (
     <section id="about" aria-labelledby="about-heading" className="scroll-mt-16 border-t border-slate-200/60 py-20 dark:border-slate-800/60">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading eyebrow="01 / About" title="About Me" description={site.role} />
+        <SectionHeading id="about-heading" eyebrow="01 / About" title="About Me" description={site.role} underline />
 
         <div className="mt-12 grid gap-10 lg:grid-cols-2">
           <Reveal>

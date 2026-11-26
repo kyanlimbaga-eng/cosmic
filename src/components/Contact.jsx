@@ -41,9 +41,11 @@ export default function Contact() {
     <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-16 border-t border-slate-200/60 py-20 dark:border-slate-800/60">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
+          id="contact-heading"
           eyebrow="06 / Contact"
           title="Let's Talk"
           description="Interested in working together or discussing an internship opportunity? I would love to hear from you."
+          underline
         />
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
@@ -73,69 +75,67 @@ export default function Contact() {
             </div>
           </Reveal>
 
-          <Reveal delay={120}>
-            <form
-              onSubmit={handleSubmit}
-              className="rounded-xl border border-slate-200 bg-white p-6 shadow-card transition-colors duration-300 sm:p-8 dark:border-slate-800 dark:bg-slate-900"
-            >
-              <div className="space-y-5">
-                <div>
-                  <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                    Name
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    required
-                    autoComplete="name"
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder-slate-500"
-                    placeholder="Your name"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                    Email
-                  </label>
-                  <input
-                    id="contact-email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder-slate-500"
-                    placeholder="you@example.com"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
-                    Message
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    required
-                    rows={5}
-                    value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    className="w-full resize-y rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder-slate-500"
-                    placeholder="Tell me about the opportunity you have in mind..."
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-blue-600/25 transition-all duration-300 hover:brightness-110 active:scale-95 sm:w-auto"
-                >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  Send Message
-                </button>
-                <p className="text-xs text-slate-400 dark:text-slate-500">
-                  The form opens Gmail with the message pre-filled — no backend required.
-                </p>
+          <form
+            onSubmit={handleSubmit}
+            className="self-start rounded-xl border border-slate-200 bg-white p-6 shadow-card transition-colors duration-300 sm:p-8 dark:border-slate-800 dark:bg-slate-900"
+          >
+            <div className="space-y-5">
+              <div>
+                <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                  Name
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  required
+                  autoComplete="name"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder-slate-500"
+                  placeholder="Your name"
+                />
               </div>
-            </form>
-          </Reveal>
+              <div>
+                <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                  Email
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder-slate-500"
+                  placeholder="you@example.com"
+                />
+              </div>
+              <div>
+                <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  required
+                  rows={5}
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  className="w-full resize-y rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:placeholder-slate-500"
+                  placeholder="Tell me about the opportunity you have in mind..."
+                />
+              </div>
+              <button
+                type="submit"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-blue-600/25 transition-all duration-300 hover:brightness-110 active:scale-95 sm:w-auto"
+              >
+                <Send className="h-4 w-4" aria-hidden="true" />
+                Send Message
+              </button>
+              <p className="text-xs text-slate-400 dark:text-slate-500">
+                The form opens Gmail with the message pre-filled — no backend required.
+              </p>
+            </div>
+          </form>
         </div>
       </div>
     </section>

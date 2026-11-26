@@ -6,6 +6,7 @@ export default function Skills() {
     <section id="skills" aria-labelledby="skills-heading" className="scroll-mt-16 border-t border-slate-200/60 py-20 dark:border-slate-800/60">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
+          id="skills-heading"
           eyebrow="02 / Skills"
           title="Technical Skills"
           description="Technologies I have used in coursework, personal projects, and hands-on building."
@@ -14,7 +15,7 @@ export default function Skills() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {skills.map((category, ci) => (
             <Reveal key={category.id} delay={ci * 90}>
-              <div className="h-full rounded-lg border border-slate-200 bg-white p-6 transition-all hover:border-slate-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
+              <div className="skill-card relative h-full overflow-hidden rounded-lg border border-slate-200 bg-white p-6 transition-all hover:border-slate-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
                 <h3 className="font-mono text-sm font-semibold tracking-wide text-slate-900 uppercase dark:text-white">
                   {category.title}
                 </h3>

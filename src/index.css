@@ -40,7 +40,14 @@
 }
 
 html {
+  --scroll-accent-from: var(--color-brand-from);
+  --scroll-accent-to: var(--color-brand-to);
   scroll-behavior: smooth;
+}
+
+html.dark {
+  --scroll-accent-from: var(--color-accent-dark);
+  --scroll-accent-to: #a78bfa;
 }
 
 /* Brand gradient (blue → violet) used for primary actions and eyebrows */
@@ -61,6 +68,17 @@ body {
   transition:
     background-color 300ms ease,
     color 300ms ease;
+}
+
+.page-scroll-progress {
+  display: none;
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  pointer-events: none;
+  border-radius: 0 999px 999px 0;
+  background: linear-gradient(to right, var(--scroll-accent-from), var(--scroll-accent-to));
+  transform-origin: left;
 }
 
 .hero {
@@ -163,6 +181,174 @@ body {
 .project-preview-button:focus-visible {
   outline-color: var(--project-color);
   border-radius: 0.75rem;
+}
+
+.project-frame-trace rect {
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  fill: none;
+  stroke: var(--project-color);
+  stroke-width: 2px;
+  stroke-opacity: 0.75;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.section-underline {
+  display: block;
+  width: 4.5rem;
+  height: 3px;
+  margin: 0.875rem auto 0;
+}
+
+.section-underline::after {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--scroll-accent-from), var(--scroll-accent-to));
+  transform-origin: left;
+}
+
+.skill-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(to right, var(--scroll-accent-from), var(--scroll-accent-to));
+  transform-origin: left;
+}
+
+.education-stripe {
+  background: linear-gradient(to bottom, var(--scroll-accent-from), var(--scroll-accent-to));
+  transform-origin: top;
+}
+
+.experience-timeline {
+  --timeline-gap: 2rem;
+  --timeline-x: 1rem;
+  --timeline-y: 1.5rem;
+  --timeline-track: var(--color-slate-200);
+  --timeline-muted-marker: var(--color-slate-400);
+  display: grid;
+  gap: var(--timeline-gap);
+}
+
+.dark .experience-timeline {
+  --timeline-track: var(--color-slate-800);
+  --timeline-muted-marker: var(--color-slate-600);
+}
+
+.experience-step:not(:last-child)::before,
+.experience-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: var(--timeline-y);
+  left: var(--timeline-x);
+  width: 2px;
+  height: calc(100% + var(--timeline-gap));
+  translate: -50%;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.experience-step:not(:last-child)::before {
+  background-color: var(--timeline-track);
+}
+
+.experience-step:not(:last-child)::after {
+  background: linear-gradient(to bottom, var(--scroll-accent-from), var(--scroll-accent-to));
+  transform-origin: top;
+}
+
+.experience-marker {
+  top: var(--timeline-y);
+  left: var(--timeline-x);
+  translate: -50% -50%;
+  color: var(--scroll-accent-from);
+  border-color: currentColor;
+}
+
+.experience-marker::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-scroll-progress {
+    display: block;
+    scale: var(--page-progress, 0) 1;
+  }
+
+  .hero::before {
+    inset: -32px 0 0;
+    translate: 0 var(--hero-grid-drift, 0px);
+  }
+
+  .scroll-reveal {
+    --entrance-delay: var(--reveal-delay);
+  }
+
+  .scroll-reveal[data-in-view="true"]:not(:focus-within) > .scroll-reveal-content {
+    transition: opacity 550ms ease-out var(--entrance-delay), translate 550ms ease-out var(--entrance-delay);
+  }
+
+  .scroll-reveal[data-in-view="false"]:not(:focus-within) > .scroll-reveal-content {
+    opacity: 0;
+    translate: 0 16px;
+  }
+
+  .section-underline::after {
+    transition: scale 620ms cubic-bezier(0.22, 0.8, 0.25, 1);
+  }
+
+  .skill-card::before,
+  .education-stripe {
+    transition: scale 620ms cubic-bezier(0.22, 0.8, 0.25, 1) calc(var(--entrance-delay) + 90ms);
+  }
+
+  .section-underline[data-in-view="false"]::after,
+  .scroll-reveal[data-has-been-in-view="false"] .skill-card::before {
+    scale: 0 1;
+  }
+
+  .scroll-reveal[data-has-been-in-view="false"] .education-stripe {
+    scale: 1 0;
+  }
+
+  .project-frame-trace rect {
+    transition: stroke-dashoffset 820ms ease-in-out;
+  }
+
+  .project-image-frame[data-in-view="false"] .project-frame-trace rect {
+    stroke-dashoffset: 1;
+  }
+
+  .experience-step:not(:last-child)::after {
+    scale: 1 var(--timeline-fill, 0);
+  }
+
+  .experience-marker {
+    transition: color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .experience-step:not([data-reached]) .experience-marker {
+    color: var(--timeline-muted-marker);
+  }
+
+  .experience-step[data-current] .experience-marker {
+    color: var(--scroll-accent-to);
+    box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 20%, transparent);
+  }
+
+  @media (max-width: 39.999rem) {
+    #skills .scroll-reveal {
+      --entrance-delay: 0ms;
+    }
+  }
 }
 
 ::selection {
