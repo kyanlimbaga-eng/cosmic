@@ -17,7 +17,7 @@ export const site = {
   github: 'https://github.com/kyanlimbaga-eng',
 githubUsername: 'kyanlimbaga-eng',
   linkedin: 'https://www.linkedin.com/in/christian-george-limbaga-88164042b/',
-  resumeUrl: '[LINK TO YOUR RESUME PDF]',
+  resumeUrl: `${import.meta.env.BASE_URL}resume.pdf`,
   resumeFileName: 'Resume-Christian-George-Limbaga.pdf',
   siteUrl: '[YOUR SITE URL]',
   availability: 'Open to internships, OJT, and entry-level opportunities',
@@ -103,7 +103,12 @@ export const projects = [
     ],
     github: 'https://github.com/WATERMONKE3/waterbilling3.0',
     demo: null,
-    image: '/water-billing.png',
+    image: `${import.meta.env.BASE_URL}water-billing.png`,
+    preview: {
+      accent: 'teal',
+      label: 'Municipal software',
+      crop: { position: 'left top', zoom: 1.18 },
+    },
   },
   {
     id: 'local-library-chatbot',
@@ -146,7 +151,12 @@ export const projects = [
     ],
     github: 'https://github.com/AI-Chatbot-Library/Local-Library-Chatbot',
     demo: null,
-    image: '/chatbot.png',
+    image: `${import.meta.env.BASE_URL}chatbot.png`,
+    preview: {
+      accent: 'violet',
+      label: 'Capstone project',
+      crop: { position: '55% 88%', zoom: 2.1 },
+    },
   },
 ]
 

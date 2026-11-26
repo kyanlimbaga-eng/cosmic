@@ -1,12 +1,24 @@
-export default function ProjectVisual({ image, alt, projectId }) {
+export default function ProjectVisual({ image, alt, projectId, crop }) {
   if (image) {
-    return <img src={image} alt={alt} className="h-full w-full object-cover" loading="lazy" />
+    return (
+      <img
+        src={image}
+        alt={alt}
+        className="h-full w-full object-cover"
+        loading="lazy"
+        style={crop && {
+          objectPosition: crop.position,
+          transformOrigin: crop.position,
+          transform: `scale(${crop.zoom})`,
+        }}
+      />
+    )
   }
 
   const bars = [88, 64, 76, 52, 70, 44, 60]
   const dotColor =
     projectId === 'water-billing-system'
-      ? 'bg-sky-500'
+      ? 'bg-teal-500'
       : projectId === 'local-library-chatbot'
         ? 'bg-violet-500'
         : 'bg-emerald-500'

@@ -46,7 +46,7 @@ export default function Contact() {
           description="Interested in working together or discussing an internship opportunity? I would love to hear from you."
         />
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
           <Reveal>
             <div className="flex h-full flex-col justify-center gap-4">
               {contactCards.map(({ icon: Icon, label, value, href, external }) => (

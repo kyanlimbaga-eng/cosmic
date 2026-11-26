@@ -51,6 +51,7 @@ html {
 @utility text-brand {
   background-image: linear-gradient(135deg, var(--color-brand-from), var(--color-brand-to));
   background-clip: text;
+  -webkit-background-clip: text;
   color: transparent;
 }
 
@@ -60,6 +61,108 @@ body {
   transition:
     background-color 300ms ease,
     color 300ms ease;
+}
+
+.hero {
+  --hero-preview-position: 76% 70%;
+  --hero-violet-glow: rgb(196 181 253 / 0.55);
+  --hero-blue-glow: rgb(186 230 253 / 0.52);
+  --hero-grid-line: rgb(67 56 202 / 0.12);
+  background-image:
+    radial-gradient(ellipse at var(--hero-preview-position), var(--hero-violet-glow), transparent 56%),
+    radial-gradient(ellipse at 12% 8%, var(--hero-blue-glow), transparent 55%);
+}
+
+.dark .hero {
+  --hero-violet-glow: rgb(91 33 182 / 0.44);
+  --hero-blue-glow: rgb(30 64 175 / 0.36);
+  --hero-grid-line: rgb(167 139 250 / 0.17);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--hero-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hero-grid-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at var(--hero-preview-position), black, transparent 68%);
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    --hero-preview-position: 81% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chat-preview-question,
+  .chat-preview-answer {
+    animation: chat-message-in 520ms cubic-bezier(0.2, 0.75, 0.25, 1) 100ms both paused;
+  }
+
+  .chat-preview-answer {
+    animation-delay: 680ms;
+  }
+
+  .chat-preview-conversation[data-in-view="true"] > * {
+    animation-play-state: running;
+  }
+}
+
+@keyframes chat-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.project-card {
+  --project-accent: #1d4ed8;
+  --project-accent-dark: #93c5fd;
+  --project-color: var(--project-accent);
+}
+
+.project-card[data-accent="teal"] {
+  --project-accent: #0f766e;
+  --project-accent-dark: #5eead4;
+}
+
+.project-card[data-accent="violet"] {
+  --project-accent: #6d28d9;
+  --project-accent-dark: #c4b5fd;
+}
+
+.dark .project-card {
+  --project-color: var(--project-accent-dark);
+}
+
+.project-card:is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--project-color) 60%, transparent);
+  box-shadow: 0 20px 42px -25px color-mix(in srgb, var(--project-color) 47%, transparent);
+}
+
+.project-preview {
+  border-color: color-mix(in srgb, var(--project-color) 18%, transparent);
+  background-color: color-mix(in srgb, var(--project-color) 5%, transparent);
+  background-image: radial-gradient(ellipse at top left, color-mix(in srgb, var(--project-color) 14%, transparent), transparent 90%);
+}
+
+.project-accent {
+  color: var(--project-color);
+}
+
+.project-preview-button:focus-visible {
+  outline-color: var(--project-color);
+  border-radius: 0.75rem;
 }
 
 ::selection {
