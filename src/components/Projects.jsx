@@ -13,7 +13,7 @@ export default function Projects({ onSelect, onExpand }) {
           description="Real projects I designed and built — each one solves a practical problem from start to finish."
         />
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
           {projects.map((project, i) => (
             <Reveal key={project.id} delay={i * 100}>
               <article className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
