@@ -54,9 +54,9 @@ export default function Contact() {
                   key={label}
                   href={href}
                   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="group flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
+                  className="group flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-card-hover dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-500/30"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-600/10 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-blue-600/10 to-violet-500/10 transition-all duration-300 group-hover:from-blue-600 group-hover:to-violet-500 group-hover:text-white">
                     <Icon className="h-5 w-5 text-blue-600 dark:text-blue-400 group-hover:text-white" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
@@ -66,7 +66,7 @@ export default function Contact() {
                 </a>
               ))}
 
-              <p className="mt-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+              <p className="mt-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
                 <span className="font-semibold text-slate-900 dark:text-white">{site.availability}.</span>{' '}
                 I usually respond within a day or two.
               </p>
@@ -76,7 +76,7 @@ export default function Contact() {
           <Reveal delay={120}>
             <form
               onSubmit={handleSubmit}
-              className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900"
+              className="rounded-xl border border-slate-200 bg-white p-6 shadow-card transition-colors duration-300 sm:p-8 dark:border-slate-800 dark:bg-slate-900"
             >
               <div className="space-y-5">
                 <div>
@@ -125,7 +125,7 @@ export default function Contact() {
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-blue-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-blue-600/25 transition-all duration-300 hover:brightness-110 active:scale-95 sm:w-auto"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   Send Message

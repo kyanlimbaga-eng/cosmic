@@ -15,7 +15,21 @@ const codeLines = [
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-16">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pt-24 lg:pb-24">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute -top-32 right-[-8%] h-[420px] w-[420px] rounded-full bg-blue-500/20 blur-3xl dark:bg-blue-500/10"></div>
+        <div className="absolute bottom-[-20%] left-[-10%] h-[360px] w-[360px] rounded-full bg-violet-500/15 blur-3xl dark:bg-violet-500/10"></div>
+        <div
+          className="absolute inset-0 text-slate-400/70 dark:text-slate-600/60"
+          style={{
+            backgroundImage: 'radial-gradient(currentColor 1px, transparent 1px)',
+            backgroundSize: '24px 24px',
+            maskImage: 'radial-gradient(ellipse at 50% 30%, black, transparent 72%)',
+            WebkitMaskImage: 'radial-gradient(ellipse at 50% 30%, black, transparent 72%)',
+          }}
+        ></div>
+      </div>
+
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pt-24 lg:pb-24">
         <div>
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
@@ -28,7 +42,7 @@ export default function Hero() {
           </Reveal>
 
           <Reveal delay={80}>
-            <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
+            <h1 className="mt-6 font-display text-5xl font-extrabold tracking-tight text-balance text-slate-900 sm:text-6xl lg:text-7xl dark:text-white">
               {site.name}
             </h1>
           </Reveal>
@@ -45,7 +59,7 @@ export default function Hero() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md"
+                className="inline-flex items-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-medium text-white shadow-lg shadow-blue-600/25 transition-all duration-300 hover:brightness-110 active:scale-95"
               >
                 View My Projects
                 <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -53,7 +67,7 @@ export default function Hero() {
               <a
                 href={site.resumeUrl}
                 download={site.resumeFileName}
-                className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition-all hover:border-slate-400 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-500"
+                className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition-all duration-300 hover:border-slate-400 hover:shadow-md active:scale-95 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-500"
               >
                 Download Resume
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -70,7 +84,7 @@ export default function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile"
-                  className="rounded-md border border-slate-300 bg-white p-2.5 text-slate-600 transition-all hover:-translate-y-0.5 hover:border-slate-400 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-slate-500 dark:hover:text-white"
+                  className="rounded-md border border-slate-300 bg-white p-2.5 text-slate-600 transition-all hover:-translate-y-0.5 hover:border-slate-400 hover:text-slate-900 active:scale-95 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-slate-500 dark:hover:text-white"
                 >
                   <Github className="h-5 w-5" aria-hidden="true" />
                 </a>
@@ -79,7 +93,7 @@ export default function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile"
-                  className="rounded-md border border-slate-300 bg-white p-2.5 text-slate-600 transition-all hover:-translate-y-0.5 hover:border-slate-400 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-slate-500 dark:hover:text-white"
+                  className="rounded-md border border-slate-300 bg-white p-2.5 text-slate-600 transition-all hover:-translate-y-0.5 hover:border-slate-400 hover:text-slate-900 active:scale-95 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-slate-500 dark:hover:text-white"
                 >
                   <Linkedin className="h-5 w-5" aria-hidden="true" />
                 </a>
@@ -88,7 +102,7 @@ export default function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Send email"
-                  className="rounded-md border border-slate-300 bg-white p-2.5 text-slate-600 transition-all hover:-translate-y-0.5 hover:border-slate-400 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-slate-500 dark:hover:text-white"
+                  className="rounded-md border border-slate-300 bg-white p-2.5 text-slate-600 transition-all hover:-translate-y-0.5 hover:border-slate-400 hover:text-slate-900 active:scale-95 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-slate-500 dark:hover:text-white"
                 >
                   <Mail className="h-5 w-5" aria-hidden="true" />
                 </a>
@@ -98,7 +112,7 @@ export default function Hero() {
         </div>
 
         <Reveal delay={300} className="hidden lg:block">
-          <div className="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div className="rounded-xl border border-slate-200 bg-white shadow-lg shadow-blue-600/5 transition-shadow duration-300 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/20">
             <div className="flex items-center gap-1.5 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
               <span className="h-3 w-3 rounded-full bg-red-400" aria-hidden="true"></span>
               <span className="h-3 w-3 rounded-full bg-amber-400" aria-hidden="true"></span>

@@ -12,7 +12,7 @@ export default function ProjectVisual({ image, alt, projectId }) {
         : 'bg-emerald-500'
 
   return (
-    <div className="flex h-full w-full flex-col bg-slate-900 p-4" aria-hidden="true">
+    <div className="flex h-full w-full flex-col bg-slate-900 p-4 transition-colors duration-300" aria-hidden="true">
       <div className="flex items-center gap-1.5">
         <span className="h-2.5 w-2.5 rounded-full bg-red-400/80"></span>
         <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>

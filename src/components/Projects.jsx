@@ -16,7 +16,7 @@ export default function Projects({ onSelect, onExpand }) {
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {projects.map((project, i) => (
             <Reveal key={project.id} delay={i * 100}>
-              <article className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
+              <article className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-card-hover dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-500/30">
                 <div className="relative">
                   <button
                     type="button"
@@ -102,7 +102,7 @@ export default function Projects({ onSelect, onExpand }) {
                     <button
                       type="button"
                       onClick={() => onSelect(project)}
-                      className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-blue-700"
+                      className="inline-flex items-center gap-1.5 rounded-md bg-brand px-3 py-1.5 text-xs font-medium text-white shadow-md shadow-blue-600/25 transition-all duration-300 hover:brightness-110 active:scale-95"
                     >
                       <Info className="h-3.5 w-3.5" aria-hidden="true" />
                       Details

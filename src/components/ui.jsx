@@ -22,10 +22,10 @@ export function SectionHeading({ eyebrow, title, description, id }) {
   return (
     <Reveal>
       <div className="mx-auto max-w-2xl text-center">
-        <p id={id} className="font-mono text-sm font-medium tracking-widest text-blue-600 uppercase dark:text-blue-400">
+        <p id={id} className="font-mono text-sm font-medium tracking-widest text-brand uppercase">
           {eyebrow}
         </p>
-        <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-balance text-slate-900 sm:text-[2.5rem] dark:text-white">
           {title}
         </h2>
         {description && (

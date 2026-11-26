@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
           <div className="text-center sm:text-left">
-            <p className="font-semibold text-slate-900 dark:text-white">{site.name}</p>
+            <p className="font-display font-semibold text-slate-900 dark:text-white">{site.name}</p>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{site.role}</p>
           </div>
 

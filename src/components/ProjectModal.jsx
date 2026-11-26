@@ -61,11 +61,11 @@ export default function ProjectModal({ project, onClose, onExpand }) {
       <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm animate-fade-in" aria-hidden="true"></div>
 
       <div
-        className="relative z-10 max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-white shadow-2xl animate-fade-up sm:rounded-2xl dark:bg-slate-900"
+        className="relative z-10 max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-white shadow-2xl transition-colors duration-300 animate-fade-up sm:rounded-2xl dark:bg-slate-900"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white/95 px-5 py-4 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
-          <h3 id="project-modal-title" className="pr-4 text-base font-semibold text-slate-900 sm:text-lg dark:text-white">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white/95 px-5 py-4 backdrop-blur transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900/95">
+          <h3 id="project-modal-title" className="pr-4 font-display text-base font-semibold text-slate-900 sm:text-lg dark:text-white">
             {project.title}
           </h3>
           <button
@@ -182,7 +182,7 @@ export default function ProjectModal({ project, onClose, onExpand }) {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+              className="inline-flex items-center gap-2 rounded-md bg-brand px-4 py-2 text-sm font-medium text-white shadow-md shadow-blue-600/25 transition-all duration-300 hover:brightness-110 active:scale-95"
             >
               <Github className="h-4 w-4" aria-hidden="true" />
               View on GitHub

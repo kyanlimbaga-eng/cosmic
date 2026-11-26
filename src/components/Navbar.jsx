@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { navLinks, site } from '../data/site.js'
 import { useScrollSpy } from '../hooks/useScrollSpy.js'
@@ -6,7 +6,24 @@ import { useScrollSpy } from '../hooks/useScrollSpy.js'
 export default function Navbar({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [pill, setPill] = useState(null)
+  const listRef = useRef(null)
   const active = useScrollSpy(navLinks.map((l) => l.href.slice(1)))
+
+  // Measure the active link so the indicator can slide between items.
+  useEffect(() => {
+    const measure = () => {
+      const el = listRef.current?.querySelector('[data-active="true"]')
+      if (!el) {
+        setPill(null)
+        return
+      }
+      setPill({ left: el.offsetLeft, top: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight })
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [active])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -29,9 +46,9 @@ export default function Navbar({ theme, onToggleTheme }) {
   }, [open])
 
   const linkClass = (id) =>
-    `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+    `relative rounded-md px-3 py-2 text-sm font-medium transition-colors ${
       active === id
-        ? 'text-blue-600 dark:text-blue-400'
+        ? 'text-blue-700 dark:text-blue-300'
         : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
     }`
 
@@ -56,9 +73,18 @@ export default function Navbar({ theme, onToggleTheme }) {
           <span className="hidden sm:inline">{site.name.split(' ')[0]}</span>
         </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul ref={listRef} className="relative hidden items-center gap-1 lg:flex">
+          {pill && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute rounded-md bg-blue-600/10 transition-all duration-300 ease-out dark:bg-blue-500/15"
+              style={{ left: pill.left, top: pill.top, width: pill.width, height: pill.height }}
+            >
+              <span className="absolute inset-x-2 bottom-1 h-0.5 rounded-full bg-linear-to-r from-blue-600 to-violet-500"></span>
+            </span>
+          )}
           {navLinks.map((link) => (
-            <li key={link.href}>
+            <li key={link.href} data-active={active === link.href.slice(1)}>
               <a href={link.href} className={linkClass(link.href.slice(1))}>
                 {link.label}
               </a>
@@ -79,7 +105,7 @@ export default function Navbar({ theme, onToggleTheme }) {
           <a
             href={site.resumeUrl}
             download={site.resumeFileName}
-            className="hidden rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow md:inline-block"
+            className="hidden rounded-md bg-brand px-4 py-2 text-sm font-medium text-white shadow-md shadow-blue-600/25 transition-all duration-300 hover:brightness-110 hover:shadow-lg active:scale-95 md:inline-block"
           >
             Resume
           </a>
@@ -100,7 +126,7 @@ export default function Navbar({ theme, onToggleTheme }) {
       {open && (
         <div
           id="mobile-menu"
-          className="border-t border-slate-200 bg-white px-4 pt-2 pb-4 shadow-lg lg:hidden dark:border-slate-800 dark:bg-slate-950"
+          className="border-t border-slate-200 bg-white px-4 pt-2 pb-4 shadow-lg transition-colors duration-300 lg:hidden dark:border-slate-800 dark:bg-slate-950"
         >
           <ul className="space-y-1">
             {navLinks.map((link) => (
@@ -108,7 +134,11 @@ export default function Navbar({ theme, onToggleTheme }) {
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-md px-3 py-2.5 text-base font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                  className={`block rounded-md px-3 py-2.5 text-base font-medium transition-colors ${
+                    active === link.href.slice(1)
+                      ? 'bg-blue-600/10 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'
+                      : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                  }`}
                 >
                   {link.label}
                 </a>
@@ -118,7 +148,7 @@ export default function Navbar({ theme, onToggleTheme }) {
           <a
             href={site.resumeUrl}
             download={site.resumeFileName}
-            className="mt-3 block rounded-md bg-blue-600 px-4 py-2.5 text-center text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-700"
+            className="mt-3 block rounded-md bg-brand px-4 py-2.5 text-center text-sm font-medium text-white shadow-md shadow-blue-600/25 transition-all duration-300 hover:brightness-110 active:scale-95"
           >
             Download Resume
           </a>

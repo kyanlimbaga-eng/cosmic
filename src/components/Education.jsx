@@ -16,8 +16,8 @@ export default function Education() {
 
         <div className="mx-auto mt-12 max-w-3xl">
           <Reveal>
-            <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
-              <div className="absolute top-0 left-0 h-full w-1 bg-blue-600" aria-hidden="true"></div>
+            <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-card transition-colors duration-300 sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+              <div className="absolute top-0 left-0 h-full w-1 bg-linear-to-b from-blue-600 to-violet-500" aria-hidden="true"></div>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{education.degree}</h3>
                 <span className="rounded-full bg-blue-600/10 px-3 py-1 text-xs font-medium text-blue-700 dark:text-blue-400">
