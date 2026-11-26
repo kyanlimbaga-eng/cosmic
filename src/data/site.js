@@ -236,7 +236,7 @@ export const experience = [
   {
     title: 'AI-Powered Chatbot for Library Services (Capstone)',
     organization: 'Capstone Team Project',
-    type: 'Personal',
+    type: 'Capstone',
     period: '2025 — 2026',
     description:
       'Backend & matching-logic developer for a capstone combining embedding-based retrieval with conversational AI — a chatbot that answers library questions from the real catalog without hallucinating books.',
