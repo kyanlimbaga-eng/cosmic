@@ -1,5 +1,15 @@
+import { Workflow } from 'lucide-react'
 import { skills } from '../data/site.js'
 import { Reveal, SectionHeading } from './ui.jsx'
+
+const iconContrastClasses = {
+  'django.svg': 'dark:brightness-0 dark:invert',
+  'github.svg': 'dark:invert',
+  'java.svg': 'dark:brightness-150',
+  'mysql.svg': 'dark:brightness-200',
+  'pandas.svg': 'dark:rounded-sm dark:bg-slate-200 dark:p-0.5',
+  'vercel.svg': 'dark:invert',
+}
 
 export default function Skills() {
   return (
@@ -20,10 +30,22 @@ export default function Skills() {
                   {category.title}
                 </h3>
                 <ul className="mt-4 space-y-2.5">
-                  {category.items.map((item) => (
-                    <li key={item} className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" aria-hidden="true"></span>
-                      {item}
+                  {category.items.map(({ name, icon }) => (
+                    <li key={name} className="flex items-start gap-2.5 text-sm text-slate-600 dark:text-slate-400">
+                      {icon ? (
+                        <img
+                          src={`${import.meta.env.BASE_URL}skills/${icon}`}
+                          alt=""
+                          width={20}
+                          height={20}
+                          loading="lazy"
+                          decoding="async"
+                          className={`size-5 shrink-0 object-contain ${iconContrastClasses[icon] ?? ''}`}
+                        />
+                      ) : (
+                        <Workflow className="size-5 shrink-0 text-slate-500 dark:text-slate-400" aria-hidden="true" />
+                      )}
+                      {name}
                     </li>
                   ))}
                 </ul>

@@ -34,27 +34,58 @@ export const about = [
 
 // ------------------------------------------------------------
 //  SKILLS — add or remove items freely.
+//  Set each item's icon to a filename in /public/skills, or omit it for a generic icon.
 // ------------------------------------------------------------
 export const skills = [
   {
     id: 'languages',
     title: 'Programming',
-    items: ['C', 'Python', 'Java', 'JavaScript', 'HTML', 'CSS'],
+    items: [
+      { name: 'C', icon: 'c.svg' },
+      { name: 'Python', icon: 'python.svg' },
+      { name: 'Java', icon: 'java.svg' },
+      { name: 'JavaScript', icon: 'javascript.svg' },
+      { name: 'HTML', icon: 'html.svg' },
+      { name: 'CSS', icon: 'css.svg' },
+    ],
   },
   {
     id: 'frameworks',
     title: 'Frameworks / Libraries',
-    items: ['React', 'Tailwind CSS', 'Bootstrap', 'Node.js', 'Django', 'FastAPI', 'Flutter', 'React Native'],
+    items: [
+      { name: 'React', icon: 'react.svg' },
+      { name: 'Tailwind CSS', icon: 'tailwind-css.svg' },
+      { name: 'Bootstrap', icon: 'bootstrap.svg' },
+      { name: 'Node.js', icon: 'nodejs.svg' },
+      { name: 'Django', icon: 'django.svg' },
+      { name: 'FastAPI', icon: 'fastapi.svg' },
+      { name: 'Flutter', icon: 'flutter.svg' },
+      { name: 'React Native', icon: 'react.svg' },
+    ],
   },
   {
     id: 'database',
     title: 'Database',
-    items: ['MySQL', 'HeidiSQL', 'SQLite'],
+    items: [
+      { name: 'MySQL', icon: 'mysql.svg' },
+      { name: 'HeidiSQL', icon: 'heidisql.png' },
+      { name: 'SQLite', icon: 'sqlite.svg' },
+    ],
   },
   {
     id: 'tools',
     title: 'Tools',
-    items: ['GitHub', 'VS Code', 'npm', 'REST APIs', 'Vercel', 'Android Studio', 'pandas', 'Firebase', 'Godot Game Engine'],
+    items: [
+      { name: 'GitHub', icon: 'github.svg' },
+      { name: 'VS Code', icon: 'vscode.svg' },
+      { name: 'npm', icon: 'npm.svg' },
+      { name: 'REST APIs' },
+      { name: 'Vercel', icon: 'vercel.svg' },
+      { name: 'Android Studio', icon: 'android-studio.svg' },
+      { name: 'pandas', icon: 'pandas.svg' },
+      { name: 'Firebase', icon: 'firebase.svg' },
+      { name: 'Godot Game Engine', icon: 'godot.svg' },
+    ],
   },
 ]
 
