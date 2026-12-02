@@ -1,142 +1,143 @@
 import { useEffect, useRef, useState } from 'react'
-import { Menu, Moon, Sun, X } from 'lucide-react'
+import { Download, Menu, X } from 'lucide-react'
 import { navLinks, site } from '../data/site.js'
 import { useScrollSpy } from '../hooks/useScrollSpy.js'
 
-export default function Navbar({ theme, onToggleTheme }) {
-  const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [pill, setPill] = useState(null)
-  const listRef = useRef(null)
-  const active = useScrollSpy(navLinks.map((l) => l.href.slice(1)))
+const sectionIds = navLinks.map(({ href }) => href.slice(1))
 
-  // Measure the active link so the indicator can slide between items.
+export default function Navbar() {
+  const [open, setOpen] = useState(false)
+  const [overHero, setOverHero] = useState(true)
+  const [pill, setPill] = useState(null)
+  const navRef = useRef(null)
+  const listRef = useRef(null)
+  const menuButtonRef = useRef(null)
+  const active = useScrollSpy(sectionIds)
+
+  // Measure the active link so a single indicator can slide between items.
   useEffect(() => {
-    const measure = () => {
-      const el = listRef.current?.querySelector('[data-active="true"]')
-      if (!el) {
-        setPill(null)
-        return
-      }
-      setPill({ left: el.offsetLeft, top: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight })
+    const list = listRef.current
+    const item = list.querySelector('[data-active="true"]')
+    if (!item) {
+      setPill(null)
+      return
     }
-    measure()
+
+    const measure = () => {
+      setPill({ left: item.offsetLeft, top: item.offsetTop, width: item.offsetWidth, height: item.offsetHeight })
+    }
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null
+    observer?.observe(item)
+    observer?.observe(list)
     window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
+    measure()
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', measure)
+    }
   }, [active])
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && setOpen(false)
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
-
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
+    const hero = document.getElementById('top')
+    const nav = navRef.current
+    const update = () => setOverHero((hero?.getBoundingClientRect().bottom ?? 0) > nav.offsetHeight)
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(update) : null
+    if (hero) observer?.observe(hero)
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    update()
     return () => {
-      document.body.style.overflow = ''
+      observer?.disconnect()
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!open) return
+
+    const previousOverflow = document.body.style.overflow
+    const desktop = window.matchMedia('(min-width: 64rem)')
+    function onKey(event) {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+    function onBreakpoint() {
+      if (desktop.matches) setOpen(false)
+    }
+
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    desktop.addEventListener('change', onBreakpoint)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKey)
+      desktop.removeEventListener('change', onBreakpoint)
     }
   }, [open])
 
-  const linkClass = (id) =>
-    `relative rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-      active === id
-        ? 'text-blue-700 dark:text-blue-300'
-        : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-    }`
-
   return (
-    <header
-      className={[
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-        scrolled || open
-          ? 'border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/85'
-          : 'border-b border-transparent bg-transparent',
-      ].join(' ')}
-    >
-      <nav aria-label="Main navigation" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a
-          href="#top"
-          className="flex items-center gap-2 font-mono text-lg font-semibold text-slate-900 dark:text-white"
-          aria-label={`${site.name} — home`}
-        >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 font-mono text-sm text-white dark:bg-slate-100 dark:text-slate-900">
-            {site.initials}
-          </span>
+    <header className="site-header fixed inset-x-0 top-0 z-50" data-over-hero={overHero} data-menu-open={open}>
+      <nav
+        ref={navRef}
+        aria-label="Main navigation"
+        className="site-nav-layout relative mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:grid"
+      >
+        <a href="#top" className="site-nav-home justify-self-start" aria-label={`${site.name} — home`} onClick={() => setOpen(false)}>
+          <span className="site-nav-monogram">{site.initials}</span>
           <span className="hidden sm:inline">{site.name.split(' ')[0]}</span>
         </a>
 
-        <ul ref={listRef} className="relative hidden items-center gap-1 lg:flex">
-          {pill && (
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute rounded-md bg-blue-600/10 transition-all duration-300 ease-out dark:bg-blue-500/15"
-              style={{ left: pill.left, top: pill.top, width: pill.width, height: pill.height }}
-            />
-          )}
-          {navLinks.map((link) => (
-            <li key={link.href} data-active={active === link.href.slice(1)}>
-              <a href={link.href} className={linkClass(link.href.slice(1))}>
-                {link.label}
-              </a>
-            </li>
-          ))}
+        <ul ref={listRef} className="site-nav-menu relative hidden items-center gap-1 lg:flex">
+          {pill && <li aria-hidden="true" className="site-nav-indicator" style={pill} />}
+          {navLinks.map((link) => {
+            const selected = active === link.href.slice(1)
+            return (
+              <li key={link.href} data-active={selected}>
+                <a href={link.href} className="site-nav-link" aria-current={selected ? 'location' : undefined}>
+                  {link.label}
+                </a>
+              </li>
+            )
+          })}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="rounded-md p-2 text-slate-600 transition-colors hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
-          >
-            {theme === 'dark' ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
-          </button>
-
+        <div className="flex items-center gap-2 justify-self-end">
           <a
             href={site.resumeUrl}
             download={site.resumeFileName}
-            className="hidden rounded-md bg-brand px-4 py-2 text-sm font-medium text-white shadow-md shadow-blue-600/25 transition-all duration-300 hover:brightness-110 hover:shadow-lg active:scale-95 md:inline-block"
+            className="site-nav-resume hidden items-center gap-1.5 md:inline-flex"
           >
+            <Download className="size-3.5" aria-hidden="true" />
             Resume
           </a>
 
           <button
+            ref={menuButtonRef}
             type="button"
-            onClick={() => setOpen((o) => !o)}
+            onClick={() => setOpen((previous) => !previous)}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="rounded-md p-2 text-slate-600 transition-colors hover:bg-slate-200/70 lg:hidden dark:text-slate-400 dark:hover:bg-slate-800"
+            className="site-nav-icon grid lg:hidden"
           >
-            {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
         </div>
       </nav>
 
       {open && (
-        <div
-          id="mobile-menu"
-          className="border-t border-slate-200 bg-white px-4 pt-2 pb-4 shadow-lg transition-colors duration-300 lg:hidden dark:border-slate-800 dark:bg-slate-950"
-        >
+        <nav id="mobile-menu" aria-label="Mobile navigation" className="site-nav-mobile px-4 pt-3 pb-4 lg:hidden">
           <ul className="space-y-1">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className={`block rounded-md px-3 py-2.5 text-base font-medium transition-colors ${
-                    active === link.href.slice(1)
-                      ? 'bg-blue-600/10 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'
-                      : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
-                  }`}
+                  aria-current={active === link.href.slice(1) ? 'location' : undefined}
+                  className="site-nav-link site-nav-mobile-link"
                 >
                   {link.label}
                 </a>
@@ -146,13 +147,14 @@ export default function Navbar({ theme, onToggleTheme }) {
           <a
             href={site.resumeUrl}
             download={site.resumeFileName}
-            className="mt-3 block rounded-md bg-brand px-4 py-2.5 text-center text-sm font-medium text-white shadow-md shadow-blue-600/25 transition-all duration-300 hover:brightness-110 active:scale-95"
+            className="site-nav-resume mt-3 flex items-center justify-center gap-2"
           >
+            <Download className="size-4" aria-hidden="true" />
             Download Resume
           </a>
-        </div>
+        </nav>
       )}
-      <div className="page-scroll-progress" aria-hidden="true"></div>
+      <div className="page-scroll-progress" aria-hidden="true" />
     </header>
   )
 }

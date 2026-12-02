@@ -2,7 +2,8 @@ import { ArrowUpRight, ExternalLink, Github, Info, Maximize2 } from 'lucide-reac
 import { projects } from '../data/site.js'
 import { useInView } from '../hooks/useInView.js'
 import ProjectVisual from './ProjectVisual.jsx'
-import { SectionHeading } from './ui.jsx'
+import { Reveal, SectionHeading } from './ui.jsx'
+import { CosmicSection, GlowCard } from './cosmic-ui.jsx'
 
 function ProjectPreview({ project, onSelect, onExpand }) {
   const { ref, inView } = useInView()
@@ -51,7 +52,7 @@ function ProjectPreview({ project, onSelect, onExpand }) {
 
 export default function Projects({ onSelect, onExpand }) {
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-16 border-t border-slate-200/60 py-20 dark:border-slate-800/60">
+    <CosmicSection id="projects">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           id="projects-heading"
@@ -61,12 +62,12 @@ export default function Projects({ onSelect, onExpand }) {
         />
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {projects.map((project) => (
-            <article
-              key={project.id}
+          {projects.map((project, i) => (
+            <Reveal key={project.id} delay={(i % 2) * 100} className="min-w-0" data-glow-anchor>
+            <GlowCard as="article" effect="hologram"
               id={project.id}
               data-accent={project.preview?.accent}
-              className="project-card flex h-full scroll-mt-24 flex-col rounded-2xl border border-slate-200 bg-white shadow-card transition-[border-color,box-shadow] duration-300 dark:border-slate-800 dark:bg-slate-900"
+              className="project-card flex h-full scroll-mt-24 flex-col rounded-2xl"
             >
               <div className="px-4 pt-5 pb-4 sm:px-5">
                 <p className="project-accent flex items-center gap-2 font-mono text-xs font-medium tracking-wide uppercase">
@@ -96,10 +97,11 @@ export default function Projects({ onSelect, onExpand }) {
                   ))}
                 </ul>
 
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {project.technologies.map((tech) => (
+                <div className="project-badges mt-4 flex flex-wrap gap-1.5">
+                  {project.technologies.map((tech, ti) => (
                     <span
                       key={tech}
+                      style={{ '--badge-phase': `${-ti * 0.45}s` }}
                       className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
                     >
                       {tech}
@@ -138,10 +140,11 @@ export default function Projects({ onSelect, onExpand }) {
                   </button>
                 </div>
               </div>
-            </article>
+            </GlowCard>
+            </Reveal>
           ))}
         </div>
       </div>
-    </section>
+    </CosmicSection>
   )
 }

@@ -1,11 +1,12 @@
 import { useInView } from '../hooks/useInView.js'
 
-export function Reveal({ children, delay = 0, className = '' }) {
+export function Reveal({ as: Wrapper = 'div', children, delay = 0, className = '', ...props }) {
   const { ref, inView, hasBeenInView } = useInView({ threshold: 0, once: false, rootMargin: '0px' })
 
   // Observe the outer box so the content's movement can't retrigger the fade.
   return (
-    <div
+    <Wrapper
+      {...props}
       ref={ref}
       data-in-view={inView}
       data-has-been-in-view={hasBeenInView}
@@ -13,7 +14,7 @@ export function Reveal({ children, delay = 0, className = '' }) {
       className={`scroll-reveal ${className}`}
     >
       <div className="scroll-reveal-content h-full">{children}</div>
-    </div>
+    </Wrapper>
   )
 }
 
@@ -26,7 +27,7 @@ function SectionUnderline() {
 export function SectionHeading({ eyebrow, title, description, id, underline = false }) {
   return (
     <Reveal>
-      <div className="mx-auto max-w-2xl text-center">
+      <div className="section-heading mx-auto max-w-2xl text-center">
         <p className="font-mono text-sm font-medium tracking-widest text-brand uppercase">
           {eyebrow}
         </p>

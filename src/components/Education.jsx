@@ -1,6 +1,7 @@
 import { BookOpen, Calendar, Compass, MapPin, Target } from 'lucide-react'
 import { education } from '../data/site.js'
 import { Reveal, SectionHeading } from './ui.jsx'
+import { CosmicSection, GlowCard } from './cosmic-ui.jsx'
 
 const groups = [
   { icon: BookOpen, title: 'Relevant Coursework', items: education.coursework },
@@ -10,14 +11,16 @@ const groups = [
 
 export default function Education() {
   return (
-    <section id="education" aria-labelledby="education-heading" className="scroll-mt-16 border-t border-slate-200/60 py-20 dark:border-slate-800/60">
+    <CosmicSection id="education">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading id="education-heading" eyebrow="04 / Education" title="Education" description="My academic background in information technology." />
 
         <div className="mx-auto mt-12 max-w-3xl">
           <Reveal>
-            <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-white p-6 shadow-card transition-colors duration-300 sm:p-8 dark:border-slate-800 dark:bg-slate-900">
-              <div className="education-stripe absolute top-0 left-0 h-full w-1" aria-hidden="true"></div>
+            <GlowCard effect="nebula" className="rounded-xl p-5 sm:p-8">
+              <ol className="cosmic-timeline experience-timeline education-timeline">
+              <li data-timeline-step className="experience-step relative pl-8 sm:pl-10">
+              <span data-timeline-marker className="experience-marker planetary-node absolute z-10 grid size-4 place-items-center rounded-full border-2" aria-hidden="true" />
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{education.degree}</h3>
                 <span className="rounded-full bg-blue-600/10 px-3 py-1 text-xs font-medium text-blue-700 dark:text-blue-400">
@@ -36,9 +39,12 @@ export default function Education() {
                 {education.startYear} — {education.endYear}
               </p>
 
-              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              </li>
+              <li data-timeline-step className="experience-step relative pl-8 sm:pl-10">
+              <span data-timeline-marker className="experience-marker planetary-node absolute z-10 grid size-4 place-items-center rounded-full border-2" aria-hidden="true" />
+              <div className="grid gap-5 sm:grid-cols-2">
                 {groups.map(({ icon: Icon, title, items }) => (
-                  <div key={title} className="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/50">
+                  <div key={title} className="education-module rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/50">
                     <h4 className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
                       <Icon className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
                       {title}
@@ -54,10 +60,12 @@ export default function Education() {
                   </div>
                 ))}
               </div>
-            </div>
+              </li>
+              </ol>
+            </GlowCard>
           </Reveal>
         </div>
       </div>
-    </section>
+    </CosmicSection>
   )
 }

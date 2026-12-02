@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Github, Linkedin, Mail, Send } from 'lucide-react'
 import { site } from '../data/site.js'
 import { Reveal, SectionHeading } from './ui.jsx'
+import { CosmicSection, GlowCard } from './cosmic-ui.jsx'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
@@ -38,7 +39,13 @@ export default function Contact() {
   ]
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-16 border-t border-slate-200/60 py-20 dark:border-slate-800/60">
+    <CosmicSection id="contact">
+      <div className="contact-portal" aria-hidden="true">
+        <div className="portal-aura" />
+        <div className="portal-ring portal-ring-outer" />
+        <div className="portal-ring portal-ring-inner" />
+        <div className="portal-core" />
+      </div>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           id="contact-heading"
@@ -52,11 +59,11 @@ export default function Contact() {
           <Reveal>
             <div className="flex h-full flex-col justify-center gap-4">
               {contactCards.map(({ icon: Icon, label, value, href, external }) => (
-                <a
+                <GlowCard as="a" effect="contact"
                   key={label}
                   href={href}
                   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="group flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-card-hover dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-500/30"
+                  className="group flex items-center gap-4 rounded-xl p-5"
                 >
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-blue-600/10 to-violet-500/10 transition-all duration-300 group-hover:from-blue-600 group-hover:to-violet-500 group-hover:text-white">
                     <Icon className="h-5 w-5 text-blue-600 dark:text-blue-400 group-hover:text-white" aria-hidden="true" />
@@ -65,19 +72,20 @@ export default function Contact() {
                     <p className="text-xs font-medium tracking-wide text-slate-500 uppercase dark:text-slate-400">{label}</p>
                     <p className="truncate text-sm font-medium text-slate-900 dark:text-white">{value}</p>
                   </div>
-                </a>
+                </GlowCard>
               ))}
 
-              <p className="mt-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+              <p className="contact-availability mt-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
                 <span className="font-semibold text-slate-900 dark:text-white">{site.availability}.</span>{' '}
                 I usually respond within a day or two.
               </p>
             </div>
           </Reveal>
 
-          <form
+          <Reveal delay={120}>
+          <GlowCard as="form" effect="contact"
             onSubmit={handleSubmit}
-            className="self-start rounded-xl border border-slate-200 bg-white p-6 shadow-card transition-colors duration-300 sm:p-8 dark:border-slate-800 dark:bg-slate-900"
+            className="self-start rounded-xl p-6 sm:p-8"
           >
             <div className="space-y-5">
               <div>
@@ -135,9 +143,10 @@ export default function Contact() {
                 The form opens Gmail with the message pre-filled — no backend required.
               </p>
             </div>
-          </form>
+          </GlowCard>
+          </Reveal>
         </div>
       </div>
-    </section>
+    </CosmicSection>
   )
 }

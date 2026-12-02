@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "./styles/space-hero.css";
+@import "./styles/navigation.css";
+@import "./styles/cosmic.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -40,14 +43,10 @@
 }
 
 html {
-  --scroll-accent-from: var(--color-brand-from);
-  --scroll-accent-to: var(--color-brand-to);
-  scroll-behavior: smooth;
-}
-
-html.dark {
   --scroll-accent-from: var(--color-accent-dark);
   --scroll-accent-to: #a78bfa;
+  color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 /* Brand gradient (blue → violet) used for primary actions and eyebrows */
@@ -63,7 +62,8 @@ html.dark {
 }
 
 body {
-  @apply bg-slate-50 text-slate-700 antialiased dark:bg-slate-950 dark:text-slate-300;
+  @apply text-slate-300 antialiased;
+  background-color: #060313;
   font-family: var(--font-sans);
   transition:
     background-color 300ms ease,
@@ -71,76 +71,15 @@ body {
 }
 
 .page-scroll-progress {
-  display: none;
+  display: block;
   position: absolute;
   inset: auto 0 -1px;
   height: 3px;
   pointer-events: none;
   border-radius: 0 999px 999px 0;
-  background: linear-gradient(to right, var(--scroll-accent-from), var(--scroll-accent-to));
+  background: linear-gradient(to right, #7842df, #ba8aff 65%, #83dbf5);
   transform-origin: left;
-}
-
-.hero {
-  --hero-preview-position: 76% 70%;
-  --hero-violet-glow: rgb(196 181 253 / 0.55);
-  --hero-blue-glow: rgb(186 230 253 / 0.52);
-  --hero-grid-line: rgb(67 56 202 / 0.12);
-  background-image:
-    radial-gradient(ellipse at var(--hero-preview-position), var(--hero-violet-glow), transparent 56%),
-    radial-gradient(ellipse at 12% 8%, var(--hero-blue-glow), transparent 55%);
-}
-
-.dark .hero {
-  --hero-violet-glow: rgb(91 33 182 / 0.44);
-  --hero-blue-glow: rgb(30 64 175 / 0.36);
-  --hero-grid-line: rgb(167 139 250 / 0.17);
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--hero-grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--hero-grid-line) 1px, transparent 1px);
-  background-size: 36px 36px;
-  mask-image: radial-gradient(ellipse at var(--hero-preview-position), black, transparent 68%);
-}
-
-@media (min-width: 64rem) {
-  .hero {
-    --hero-preview-position: 81% 50%;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .chat-preview-question,
-  .chat-preview-answer {
-    animation: chat-message-in 520ms cubic-bezier(0.2, 0.75, 0.25, 1) 100ms both paused;
-  }
-
-  .chat-preview-answer {
-    animation-delay: 680ms;
-  }
-
-  .chat-preview-conversation[data-in-view="true"] > * {
-    animation-play-state: running;
-  }
-}
-
-@keyframes chat-message-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  scale: var(--page-progress, 0) 1;
 }
 
 .project-card {
@@ -281,11 +220,6 @@ body {
   .page-scroll-progress {
     display: block;
     scale: var(--page-progress, 0) 1;
-  }
-
-  .hero::before {
-    inset: -32px 0 0;
-    translate: 0 var(--hero-grid-drift, 0px);
   }
 
   .scroll-reveal {

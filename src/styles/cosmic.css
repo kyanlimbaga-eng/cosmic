@@ -1,0 +1,478 @@
+/* One continuous sky; all local effects are inexpensive CSS/SVG layers. */
+.cosmic-page {
+  --cosmic-base: #060313;
+  --cosmic-card: #120d25de;
+  --cosmic-border: #b794ff30;
+  --cosmic-ink: #c0a1ff;
+  --cosmic-nebula: #843ce824;
+  --cosmic-blue: #277cce12;
+  --cosmic-play-state: running;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--cosmic-base);
+}
+
+.cosmic-background {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cosmic-sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 8% 40%, var(--cosmic-nebula), transparent 58%),
+    radial-gradient(ellipse at 88% 78%, var(--cosmic-blue), transparent 55%),
+    var(--cosmic-base);
+}
+
+.cosmic-cloud {
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(ellipse 35% 24% at 22% 36%, var(--cosmic-nebula), transparent),
+    radial-gradient(ellipse 36% 32% at 78% 64%, var(--cosmic-nebula), transparent),
+    radial-gradient(ellipse 30% 20% at 52% 85%, var(--cosmic-blue), transparent);
+}
+
+.cosmic-cloud-near {
+  opacity: 0.7;
+  rotate: -16deg;
+  background:
+    radial-gradient(ellipse 36% 16% at 76% 27%, var(--cosmic-nebula), transparent),
+    radial-gradient(ellipse 26% 32% at 17% 80%, var(--cosmic-blue), transparent);
+}
+
+.cosmic-pointer-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 28rem 22rem at calc(50% + var(--space-pointer-x, 0) * 46%) calc(50% + var(--space-pointer-y, 0) * 46%), var(--cosmic-nebula), transparent 80%);
+}
+
+.cosmic-origin {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--cosmic-hero-height, 100svh) + 88px);
+  background:
+    radial-gradient(ellipse 70% 30% at 50% 0, #59209d66, transparent),
+    linear-gradient(var(--space-night), #08031a);
+  mask-image: linear-gradient(#000, #000 calc(100% - 88px), transparent);
+}
+
+.cosmic-background .space-starfield {
+  position: fixed;
+  height: 100dvh;
+  mask-image: none;
+}
+
+.cosmic-trail {
+  position: absolute;
+  top: var(--cosmic-hero-height, 100svh);
+  left: 0;
+  width: 100%;
+  height: var(--cosmic-trail-length, 100%);
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0.65;
+}
+
+.cosmic-trail-halo { stroke: #9259ff12; stroke-width: 14; }
+.cosmic-trail-track { stroke: #9765d930; stroke-width: 1; }
+.cosmic-trail-signal {
+  stroke: var(--cosmic-ink);
+  stroke-width: 1.5;
+  stroke-opacity: 0.5;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: calc(1000 - var(--cosmic-journey, 0) * 1000);
+}
+.cosmic-trail-current {
+  stroke: var(--cosmic-ink);
+  stroke-width: 2;
+  stroke-opacity: 0.35;
+  stroke-dasharray: 2 98;
+}
+
+/* The hero is unchanged in structure. Its lens now owns a reserved band. */
+.cosmic-page .space-hero {
+  --space-lens-top: -1.75rem;
+  --space-lens-width: clamp(47rem, 118vw, 72rem);
+  background: transparent;
+}
+
+.cosmic-page .space-backdrop {
+  --space-lens-top: inherit;
+  --space-lens-width: inherit;
+  background:
+    radial-gradient(ellipse 67% 30% at 50% 2%, #5829a545, transparent 95%),
+    radial-gradient(ellipse 41% 50% at 78% 61%, #49218024, transparent);
+}
+
+.cosmic-page .space-hero::after { display: none; }
+.cosmic-page .space-hero-layout {
+  --hero-top-space: max(11rem, calc(var(--space-lens-top) + var(--space-lens-width) * 0.275 + 1.5rem));
+  padding-top: var(--hero-top-space);
+}
+.space-black-hole { opacity: var(--space-rings-opacity, 1); }
+.space-hero[data-rings-faded] .space-lens-current { animation-play-state: paused; }
+.space-hero-copy { position: relative; z-index: 1; }
+.space-hero-heading { overflow-wrap: anywhere; }
+.cosmic-page .tech-constellation { min-width: 0; }
+
+.cosmic-section {
+  --section-play-state: paused;
+  position: relative;
+  isolation: isolate;
+}
+
+.cosmic-section[data-cosmic-visible="true"] { --section-play-state: running; }
+
+.cosmic-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 68% 48% at 15% 50%, var(--cosmic-nebula), transparent);
+}
+
+.cosmic-section:nth-child(even)::before {
+  background:
+    radial-gradient(ellipse 60% 48% at 88% 50%, var(--cosmic-nebula), transparent),
+    radial-gradient(ellipse 36% 36% at 12% 80%, var(--cosmic-blue), transparent);
+}
+
+.cosmic-section-transition {
+  position: absolute;
+  z-index: -1;
+  inset: -3rem 0 auto;
+  height: 6rem;
+  pointer-events: none;
+  background: radial-gradient(ellipse 45% 40% at center, var(--cosmic-nebula), transparent);
+  opacity: 0.6;
+}
+
+/* Glass is deliberately opaque enough to protect reading contrast. */
+.glow-card {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  border: 1px solid var(--cosmic-border);
+  background: var(--cosmic-card);
+  box-shadow: inset 0 1px 0 #ffffff1a, 0 10px 35px -24px #562a8d50;
+  backdrop-filter: blur(12px);
+}
+
+.glow-card::before,
+.glow-card-reflection {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.glow-card::before {
+  content: "";
+  padding: 1px;
+  background: conic-gradient(from var(--energy-angle, 0deg), transparent 25%, #a570ee75, #66cbec65, transparent 72%);
+  mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+  opacity: 0.55;
+}
+
+.glow-card-reflection {
+  background:
+    radial-gradient(ellipse at var(--card-light-x, 50%) var(--card-light-y, 0%), #b794ff20, transparent 68%),
+    linear-gradient(120deg, #ffffff08, transparent 40%, #8755d008);
+  opacity: 0.5;
+}
+
+.glow-card:is(:hover, :focus-within) {
+  border-color: #a279db99;
+  box-shadow: inset 0 1px 0 #e9d9ff22, 0 16px 45px -24px #8044d36b;
+}
+
+.glow-card[data-glow-tracking] > .glow-card-reflection { opacity: 1; }
+.dark .cosmic-section .text-slate-400 { color: #b9b0cc; }
+.dark .cosmic-section .text-slate-500 { color: #a69bbd; }
+.cosmic-section .text-brand {
+  background-image: linear-gradient(110deg, #6632ba, #356da8);
+}
+.dark .cosmic-section .text-brand {
+  background-image: linear-gradient(110deg, #c0a1ff, #85cced);
+}
+
+/* Category layout is retained; its icon column becomes a constellation. */
+.skill-card { overflow: hidden; }
+.skill-card::before { height: auto; background: linear-gradient(120deg, #b794ff70, transparent 40%, #22d3ee40); }
+.skill-card h3 { position: relative; min-height: 2.5rem; }
+.skill-network { position: relative; }
+.skill-connections {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2rem;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.skill-connections path { fill: none; stroke: var(--cosmic-ink); stroke-opacity: 0.24; stroke-width: 1; }
+.skill-connections .skill-connection-signal { stroke-dasharray: 12 88; stroke-opacity: 0.45; }
+.skill-connections [data-connected="true"] path { stroke-opacity: 1; stroke-width: 1.5; }
+.skill-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 2.5rem;
+  border-radius: 0.5rem;
+  text-align: left;
+  font-size: 0.875rem;
+  color: #585065;
+  cursor: default;
+}
+.dark .skill-node { color: #b9b0cc; }
+.skill-orb {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid var(--cosmic-border);
+  border-radius: 50%;
+  background: var(--cosmic-card);
+}
+.skill-orb::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1px dashed var(--cosmic-ink);
+  border-radius: 50%;
+  opacity: 0.18;
+  pointer-events: none;
+}
+.skill-node[data-connected="true"] { color: var(--cosmic-ink); background: #9869e012; }
+.skill-node[data-connected="true"] .skill-orb { border-color: #b794ffbb; box-shadow: 0 0 14px #9460e744; }
+.skill-node[data-connected="true"] .skill-orb::after { opacity: 0.7; }
+
+/* Holograms: the screenshot and links stay real, flat, accessible content. */
+.project-card { transform-origin: center; }
+.cosmic-section .project-preview {
+  background:
+    radial-gradient(ellipse at 10% 0, #9d5cff28, transparent 65%),
+    radial-gradient(ellipse at 90% 100%, #399eff24, transparent 65%);
+  box-shadow: 0 0 28px -14px #8d57df66;
+}
+.project-badges > span {
+  border-color: var(--cosmic-border);
+  background: #9b6bd50d;
+}
+.dark .project-badges > span { background: #9874d51a; }
+.project-card > .glow-card-reflection {
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at var(--card-light-x, 50%) var(--card-light-y, 0%), #b794ff12, transparent 68%),
+    linear-gradient(115deg, transparent 35%, #bb9ce90a 49%, transparent 63%);
+}
+
+.education-module,
+.contact-availability {
+  border-color: var(--cosmic-border);
+  background: #9974cd08;
+}
+.dark .education-module,
+.dark .contact-availability { background: #a080d510; }
+.cosmic-timeline {
+  --timeline-track: #9d73d333;
+  --timeline-muted-marker: #937aaa;
+}
+.dark .cosmic-timeline { --timeline-track: #b794ff25; --timeline-muted-marker: #6c577e; }
+.cosmic-timeline .experience-step::after {
+  background: linear-gradient(#8d5fe8, #b794ff, #72c9ec);
+  box-shadow: 0 0 9px #b794ff50;
+}
+.cosmic-timeline .experience-marker {
+  color: #9665d5;
+  background: var(--cosmic-base);
+}
+.planetary-node::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1px solid #a275df4d;
+  border-radius: 50%;
+  rotate: -30deg;
+  scale: 1 0.55;
+  pointer-events: none;
+}
+.cosmic-timeline [data-current] > .planetary-node {
+  color: var(--cosmic-ink);
+  box-shadow: 0 0 0 5px #a77be71a, 0 0 18px #a77be75c;
+}
+.cosmic-timeline [data-current] > .planetary-node::before {
+  border-style: dashed;
+  border-color: #a77be7aa;
+  background: radial-gradient(circle at 85% 15%, #c7a5ff 1px, transparent 2px);
+}
+.education-timeline { --timeline-x: 0.5rem; --timeline-y: 0.7rem; }
+.mission-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--cosmic-ink);
+  font: 0.63rem var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.mission-label > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #53b8ab;
+  box-shadow: 0 0 7px #53b8ab70;
+}
+.mission-log { overflow: hidden; }
+.mission-log > .glow-card-reflection {
+  background: linear-gradient(transparent, #b794ff08 48%, #b794ff23 50%, transparent 52%);
+  background-size: 100% 220%;
+  opacity: 0.5;
+}
+
+#contact { padding-bottom: 7rem; }
+.contact-portal {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(42rem, 90vw);
+  aspect-ratio: 1;
+  pointer-events: none;
+  opacity: 0.65;
+}
+.portal-aura,
+.portal-core,
+.portal-ring { position: absolute; inset: 0; border-radius: 50%; }
+.portal-aura { inset: -15%; background: radial-gradient(circle, transparent 25%, var(--cosmic-nebula) 45%, transparent 69%); }
+.portal-core { inset: 15%; background: radial-gradient(circle, var(--cosmic-base), transparent 70%); }
+.portal-ring {
+  border: 1px solid #9864db40;
+  background: conic-gradient(from 30deg, transparent 12%, #a066e52e 22%, transparent 36%, #6293e433 70%, transparent 85%);
+  mask-image: radial-gradient(circle, transparent 62%, #000 64%, #000 69%, transparent 71%);
+}
+.portal-ring-inner { inset: 9%; rotate: 50deg; opacity: 0.7; }
+#contact input,
+#contact textarea {
+  border-color: var(--cosmic-border);
+  background: #ffffffa6;
+}
+.dark #contact input,
+.dark #contact textarea { background: #080517bd; }
+#contact button[type="submit"] {
+  border: 1px solid #b794ff80;
+  background-image: linear-gradient(120deg, #6433bb, #3e50a0);
+  box-shadow: inset 0 1px 0 #ffffff22, 0 0 20px -8px #9a5fe7;
+}
+.cosmic-footer { background: transparent; border-color: var(--cosmic-border); }
+.cosmic-page .page-scroll-progress {
+  display: block;
+  scale: var(--page-progress, 0) 1;
+  background: linear-gradient(90deg, #7947e1, #c99bff, #7ad8ef);
+  box-shadow: 0 0 10px #a87bf3aa;
+}
+
+@property --energy-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@media (min-width: 64rem) {
+  .cosmic-page .space-hero {
+    --space-lens-top: clamp(-8.5rem, -7.2vw, -4.5rem);
+    --space-lens-width: clamp(70rem, 108vw, 112rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cosmic-cloud-far {
+    animation: cosmic-nebula-drift 48s ease-in-out infinite alternate;
+    translate: 0 var(--cosmic-scroll-far, 0px);
+  }
+  .cosmic-trail-current { animation: cosmic-connection-flow 28s linear infinite; animation-play-state: var(--cosmic-play-state); }
+  .cosmic-cloud-near {
+    animation: cosmic-nebula-drift 34s ease-in-out -12s infinite alternate-reverse;
+    translate: 0 var(--cosmic-scroll-near, 0px);
+  }
+  .cosmic-section::before { animation: cosmic-nebula-drift 30s ease-in-out infinite alternate; }
+  .glow-card::before { animation: cosmic-energy-border 16s linear infinite; }
+  .glow-card { transition: border-color 250ms ease, box-shadow 250ms ease, transform 250ms ease; }
+  .glow-card-reflection { transition: opacity 250ms ease; }
+  .skill-connection-signal { animation: cosmic-connection-flow 5s linear infinite; }
+  .skill-orb { animation: cosmic-node-float 5s ease-in-out var(--skill-phase, 0s) infinite; }
+  .skill-orb::after { animation: cosmic-orbit 18s linear infinite; }
+  .project-badges > span { animation: cosmic-badge-float 5s ease-in-out var(--badge-phase, 0s) infinite; }
+  .planetary-node::before { animation: cosmic-orbit 12s linear infinite; animation-play-state: paused; }
+  [data-current] > .planetary-node::before { animation-play-state: var(--section-play-state); }
+  .mission-log > .glow-card-reflection { animation: cosmic-scan 8s linear infinite; }
+  .portal-ring { animation: cosmic-orbit 55s linear infinite; }
+  .portal-ring-inner { animation-duration: 38s; animation-direction: reverse; }
+  .cosmic-section::before,
+  .cosmic-section .glow-card::before,
+  .cosmic-section .skill-connection-signal,
+  .cosmic-section .skill-orb,
+  .cosmic-section .skill-orb::after,
+  .cosmic-section .project-badges > span,
+  .cosmic-section .mission-log > .glow-card-reflection,
+  .cosmic-section .portal-ring { animation-play-state: var(--section-play-state); }
+  .cosmic-section .scroll-reveal[data-in-view="false"] *,
+  .cosmic-section .scroll-reveal[data-in-view="false"] *::before,
+  .cosmic-section .scroll-reveal[data-in-view="false"] *::after { animation-play-state: paused; }
+  .cosmic-cloud { animation-play-state: var(--cosmic-play-state); }
+  .cosmic-page[data-cosmic-paused] { --cosmic-play-state: paused; --section-play-state: paused; }
+  .cosmic-page[data-cosmic-paused] *,
+  .cosmic-page[data-cosmic-paused] *::before,
+  .cosmic-page[data-cosmic-paused] *::after { animation-play-state: paused !important; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .project-card[data-glow-tracking] {
+    transform: perspective(1200px) rotateX(var(--card-tilt-x, 0deg)) rotateY(var(--card-tilt-y, 0deg));
+  }
+}
+
+@media (max-width: 39.999rem) {
+  .cosmic-trail { opacity: 0.35; }
+  .cosmic-trail-halo,
+  .cosmic-trail-current { display: none; }
+  .glow-card { backdrop-filter: none; }
+  .glow-card::before { animation: none; }
+  .cosmic-page .space-hero-layout { gap: 2.5rem; }
+  .cosmic-section { padding-block: 4rem; }
+}
+
+@media (forced-colors: active) {
+  .cosmic-background,
+  .cosmic-section::before,
+  .cosmic-section-transition,
+  .contact-portal,
+  .glow-card::before,
+  .glow-card-reflection { display: none; }
+  .glow-card { border: 1px solid CanvasText; background: Canvas; }
+  .skill-node { color: CanvasText; }
+}
+
+@keyframes cosmic-nebula-drift { from { transform: translate3d(-1%, -1%, 0) scale(1); } to { transform: translate3d(2%, 2%, 0) scale(1.05); } }
+@keyframes cosmic-energy-border { to { --energy-angle: 360deg; } }
+@keyframes cosmic-connection-flow { to { stroke-dashoffset: -100; } }
+@keyframes cosmic-node-float { 50% { transform: translateY(-1.5px); } }
+@keyframes cosmic-badge-float { 50% { translate: 0 -2px; } }
+@keyframes cosmic-orbit { to { transform: rotate(360deg); } }
+@keyframes cosmic-scan { from { background-position: 0 100%; } to { background-position: 0 -100%; } }

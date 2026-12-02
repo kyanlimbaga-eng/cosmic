@@ -1,6 +1,7 @@
 import { Briefcase, Calendar, GraduationCap } from 'lucide-react'
 import { experience } from '../data/site.js'
-import { SectionHeading } from './ui.jsx'
+import { Reveal, SectionHeading } from './ui.jsx'
+import { CosmicSection, GlowCard } from './cosmic-ui.jsx'
 
 const typeStyles = {
   Capstone: 'bg-violet-500/10 text-violet-700 dark:text-violet-400',
@@ -15,7 +16,7 @@ const typeStyles = {
 
 export default function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-heading" className="scroll-mt-16 border-t border-slate-200/60 py-20 dark:border-slate-800/60">
+    <CosmicSection id="experience">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           id="experience-heading"
@@ -24,11 +25,13 @@ export default function Experience() {
           description="Project-based and practical experience — the work I have actually built and delivered."
         />
 
-        <ol className="experience-timeline mx-auto mt-12 max-w-3xl">
+        <ol className="cosmic-timeline experience-timeline mx-auto mt-12 max-w-3xl">
           {experience.map((entry, i) => (
-            <li key={i} className="experience-step relative pl-10 sm:pl-14">
-              <span className="experience-marker absolute z-10 grid size-4 place-items-center rounded-full border-2 bg-white dark:bg-slate-950" aria-hidden="true"></span>
-              <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:border-slate-300 hover:shadow-md sm:p-6 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
+            <li key={i} data-timeline-step className="experience-step relative pl-10 sm:pl-14">
+              <span data-timeline-marker className="experience-marker planetary-node absolute z-10 grid size-4 place-items-center rounded-full border-2 bg-white dark:bg-slate-950" aria-hidden="true"></span>
+              <Reveal delay={(i % 3) * 90}>
+              <GlowCard effect="mission" className="mission-log rounded-xl p-5 sm:p-6">
+                <p className="mission-label mb-3"><span aria-hidden="true" /> Mission log / {String(i + 1).padStart(2, '0')}</p>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-base font-semibold text-slate-900 dark:text-white">{entry.title}</h3>
                   <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${typeStyles[entry.type] || typeStyles.Academic}`}>
@@ -56,11 +59,12 @@ export default function Experience() {
                     ))}
                   </ul>
                 )}
-              </div>
+              </GlowCard>
+              </Reveal>
             </li>
           ))}
         </ol>
       </div>
-    </section>
+    </CosmicSection>
   )
 }
